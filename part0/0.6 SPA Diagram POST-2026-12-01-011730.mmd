@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant browser
+    participant server
+
+    Note right of browser: El navegador recopila los datos del formulario
+
+    browser->>server: POST https://studies.cs.helsinki.fi/exampleapp/new_note_spa (request body: content=...)
+    activate server
+
+    Note right of server: El servidor crea una nueva nota y la agrega al arreglo notes
+
+    server-->>browser: Código de estado HTTP 201 (Created)
+    deactivate server
+    
+    Note right of browser: JavaScript recibe la respuesta {message: "note created"}
+
+    Note right of browser: JavaScript actualiza la lista de notas sin recargar la página
