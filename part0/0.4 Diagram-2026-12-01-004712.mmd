@@ -1,0 +1,39 @@
+sequenceDiagram
+    participant browser
+    participant server
+
+    Note right of browser: El navegador recopila los datos del formulario
+
+    browser->>server: POST https://studies.cs.helsinki.fi/exampleapp/new_note (request body: content=...)
+    activate server
+
+    Note right of server: El servidor crea una nueva nota y la agrega al arreglo notes
+
+    server-->>browser: Código de estado HTTP 302 (redirección URL)
+    deactivate server
+
+    Note right of browser: El navegador sigue la redirección y recarga la página
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/notes
+    activate server
+    server-->>browser: Documento HTML
+    deactivate server
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/main.css
+    activate server
+    server-->>browser: Archivo CSS
+    deactivate server
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/main.js
+    activate server
+    server-->>browser: Archivo JavaScript
+    deactivate server
+
+    Note right of browser: El navegador comienza a ejecutar JavaScript, que solicita el JSON al servidor
+
+    browser->>server: GET https://studies.cs.helsinki.fi/exampleapp/data.json
+    activate server
+    server-->>browser: [{ "content": "HTML is easy", "date": "2023-1-1" }, ... ]
+    deactivate server
+
+    Note right of browser: El navegador ejecuta la función callback que muestra las notas
